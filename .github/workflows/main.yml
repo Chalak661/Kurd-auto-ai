@@ -34,26 +34,4 @@ jobs:
           cp index.html app/www/
           cd app
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/filesystem@7 @capacitor/share@7 @zxing/library@0.21.3
-          cp node_modules/@zxing/library/umd/index.min.js www/zxing.js
-          echo '{"appId":"com.kogakam.app","appName":"مخزن چالاک","webDir":"www","android":{"adjustMarginsForEdgeToEdge":"auto"}}' > capacitor.config.json
-          npx cap add android
-      - name: Camera permission and app icon
-        run: |
-          main=app/android/app/src/main
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>#' $main/AndroidManifest.xml
-          if [ -f icon.png ]; then
-            rm -rf $main/res/mipmap-anydpi-v26
-            for x in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-              d=$main/res/mipmap-${x%:*}
-              s=${x#*:}
-              convert icon.png -resize ${s}x${s}^ -gravity center -extent ${s}x${s} $d/ic_launcher.png
-              cp $d/ic_launcher.png $d/ic_launcher_round.png
-            done
-          fi
-      - name: Build
-        run: cd app/android && chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kogakam-apk
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/file
